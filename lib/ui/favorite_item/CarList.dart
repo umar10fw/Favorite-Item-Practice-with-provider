@@ -1,7 +1,10 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:practise_with_provider/data/Model/productmodel.dart';
+import 'package:practise_with_provider/data/provider/shoppingcart_provider.dart';
 import 'package:practise_with_provider/ui/favorite_item/favoriteitemlist.dart';
+import 'package:practise_with_provider/ui/shoping_cart/shoping_cart_list.dart';
 import 'package:provider/provider.dart';
 
 import '../../data/provider/favoriteItem_provider.dart';
@@ -53,11 +56,25 @@ class StaggeredShopPage extends StatelessWidget {
         title: Text("Car Shop"),
         centerTitle: true,
         actions: [
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: IconButton(onPressed: (){
-              Navigator.push(context, MaterialPageRoute(builder: (context) => FavoriteItemList(),));
-            },icon: Icon(Icons.favorite),),
+          IconButton(
+            onPressed: () {
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => FavoriteItemList(),
+                  ));
+            },
+            icon: Icon(Icons.favorite),
+          ),
+          IconButton(
+            onPressed: () {
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ShopingCartList(),
+                  ));
+            },
+            icon: Icon(Icons.shopping_cart),
           ),
         ],
       ),
@@ -128,7 +145,13 @@ class StaggeredShopPage extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [
                               ElevatedButton(
-                                onPressed: () {},
+                                onPressed: () {
+                                  final cartProvider = Provider.of<ShoppingCartProvider>(context,listen: false);
+                                  cartProvider.addToCart(Product(name: product['name']!, image: product['image']!, price: product['price']!));
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(content: Text("${product["name"]} added to cart")),
+                                  );
+                                },
                                 child: Text("Cart"),
                                 style: ElevatedButton.styleFrom(
                                   minimumSize: Size(60, 35),
@@ -138,7 +161,7 @@ class StaggeredShopPage extends StatelessWidget {
                                 onPressed: () {},
                                 child: Text("Shop"),
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.blue,
+                                  backgroundColor: Colors.white60,
                                   minimumSize: Size(60, 35),
                                 ),
                               ),
@@ -163,7 +186,8 @@ class StaggeredShopPage extends StatelessWidget {
                               },
                               icon: isFav
                                   ? Icon(Icons.favorite, color: Colors.red)
-                                  : Icon(Icons.favorite_border, color: Colors.grey),
+                                  : Icon(Icons.favorite_border,
+                                      color: Colors.grey),
                             ),
                           );
                         },

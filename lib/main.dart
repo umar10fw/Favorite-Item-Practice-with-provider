@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:practise_with_provider/ui/favorite_item/favoriteItem.dart';
+import 'package:practise_with_provider/ui/favorite_item/CarList.dart';
 import 'package:provider/provider.dart';
 import 'data/provider/favoriteItem_provider.dart';
+import 'data/provider/shoppingcart_provider.dart';
 
 void main() {
   runApp(
-    ChangeNotifierProvider(
-      create: (context) => FavorItemProvider(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) => FavorItemProvider()),
+        ChangeNotifierProvider(create: (context) => ShoppingCartProvider()),
+      ],
       child: MyApp(),
     ),
   );
